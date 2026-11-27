@@ -1,0 +1,4 @@
+pp-blackletter.woff is the pinkpicasso logo font.
+It is Jacquard 24 (Copyright 2023 The Soft Type Project Authors, https://github.com/scfried/soft-type-jacquard)
+with the lowercase s redrawn, cut down to basic Latin and renamed PP Blackletter.
+Licensed under the SIL Open Font License 1.1: https://openfontlicense.org
