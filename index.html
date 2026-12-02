@@ -754,7 +754,7 @@ const keys=$('#keys'),mxEl=$('#mx'),go=$('#go'),wr=$('#wr'),po=$('#po'),knobs={a
 keys.insertAdjacentHTML('beforeend',Array.from({length:16},(_,i)=>`<button class="pad" type="button" aria-pressed="false" aria-label="pad ${i+1}">${i+1}</button>`).join(''));
 mxEl.innerHTML='<i></i>'.repeat(256);
 const padEls=$$('.pad',keys),mxEls=$$('i',mxEl),fnEls=$$('[data-fn]',keys);
-let curPat=0,ci=0,fresh=false,latch=null,latchT=0,chainOpen=false,fxPad=-1,shown=-1,shownT=0,note='',noteT=0,painting=false;
+let curPat=0,seqPat=0,ci=0,fresh=false,latch=null,latchT=0,chainOpen=false,fxPad=-1,shown=-1,shownT=0,note='',noteT=0,painting=false;
 const held=new Set(),used={},downSteps=new Set(),drag={a:false,b:false};
 const clamp=v=>Math.max(0,Math.min(1,v)),txt=(el,t)=>{if(el.textContent!==t)el.textContent=t};
 const mode=()=>FN.find(f=>held.has(f))||latch,pat=()=>S.pats[curPat];
@@ -828,7 +828,7 @@ function applyFx(fx,t,age){const tg=(p,v)=>p.setTargetAtTime(v,t,.008),sh=fx===1
   tg(echo.gain,fx===13?.7:0)}
 /* fx: 1 crush 2 drive 3-6 loop 4/3/2/1 steps 7 octave up 8 octave down 9 lowpass 10 lowpass sweep 11 highpass 12 highpass sweep 13 echo 14 roll 15 jumble 16 none */
 function tick(){
-  while(next<ac.currentTime+.12){const spb=60/S.bpm/4,P=pat(),hold=fxPad+1;
+  while(next<ac.currentTime+.12){const spb=60/S.bpm/4,P=S.pats[seqPat],hold=fxPad+1;
     if(hold&&S.write)P.fx[pos]=hold%16;
     const fx=hold?hold%16:P.fx[pos];
     if(fx!==lastFx){lastFx=fx;fxStart=pos;fxAge=0}else fxAge++;
@@ -837,13 +837,13 @@ function tick(){
     for(let k=0;k<16;k++){const e=P.s[k][st];if(!e)continue;
       if(S.write&&k===S.snd){if(drag.a)e.a=S.par[k].a;if(drag.b)e.b=S.par[k].b}
       fire(k,t,e,fx===7?2:fx===8?.5:1);if(fx===14)fire(k,t+spb/2,e);hits|=1<<k}
-    q.push([t,st,hits]);next+=spb;pos=(pos+1)&15;
-    if(!pos){ci=fresh?0:(ci+1)%S.chain.length;fresh=false;if(curPat!==S.chain[ci]){curPat=S.chain[ci];render()}}
+    q.push([t,st,hits,seqPat]);next+=spb;pos=(pos+1)&15;
+    if(!pos){ci=fresh?0:(ci+1)%S.chain.length;fresh=false;seqPat=S.chain[ci]}
   }}
 function follow(){if(!S.on)return;const now=ac.currentTime;
-  while(q.length&&q[0][0]<=now){const[t,st,hits]=q.shift();shown=st;shownT=t;setStep(st);if(!S.write&&!mode())padEls.forEach((p,i)=>{if(hits>>i&1)hit(p)})}
+  while(q.length&&q[0][0]<=now){const[t,st,hits,pp]=q.shift();shown=st;shownT=t;setStep(st);if(pp!==curPat){curPat=pp;render()}if(!S.write&&!mode())padEls.forEach((p,i)=>{if(hits>>i&1)hit(p)})}
   requestAnimationFrame(follow)}
-function start(){if(!audio()){flash('no audio here');return}ac.resume();S.on=true;pos=0;ci=Math.max(0,S.chain.indexOf(curPat));fresh=false;curPat=S.chain[ci];q.length=0;lastFx=0;next=ac.currentTime+.08;
+function start(){if(!audio()){flash('no audio here');return}ac.resume();S.on=true;pos=0;ci=Math.max(0,S.chain.indexOf(curPat));fresh=false;seqPat=curPat=S.chain[ci];q.length=0;lastFx=0;next=ac.currentTime+.08;
   clearInterval(timer);timer=setInterval(tick,25);requestAnimationFrame(follow);render()}
 function stop(){S.on=false;if(fresh){fresh=false;ci=0;curPat=S.chain[0]}clearInterval(timer);q.length=0;shown=-1;setStep(-1);applyFx(0,ac.currentTime,0);render()}
 const setBpm=v=>{S.bpm=v;if(dly)dly.delayTime.value=60/v*.75};
