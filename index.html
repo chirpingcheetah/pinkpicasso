@@ -754,7 +754,7 @@ const keys=$('#keys'),mxEl=$('#mx'),go=$('#go'),wr=$('#wr'),po=$('#po'),knobs={a
 keys.insertAdjacentHTML('beforeend',Array.from({length:16},(_,i)=>`<button class="pad" type="button" aria-pressed="false" aria-label="pad ${i+1}">${i+1}</button>`).join(''));
 mxEl.innerHTML='<i></i>'.repeat(256);
 const padEls=$$('.pad',keys),mxEls=$$('i',mxEl),fnEls=$$('[data-fn]',keys);
-let curPat=0,seqPat=0,ci=0,fresh=false,latch=null,latchT=0,chainOpen=false,fxPad=-1,shown=-1,shownT=0,note='',noteT=0,painting=false;
+let downAt=0,curPat=0,seqPat=0,ci=0,fresh=false,latch=null,latchT=0,chainOpen=false,fxPad=-1,shown=-1,shownT=0,note='',noteT=0,painting=false;
 const held=new Set(),used={},downSteps=new Set(),drag={a:false,b:false};
 const clamp=v=>Math.max(0,Math.min(1,v)),txt=(el,t)=>{if(el.textContent!==t)el.textContent=t};
 const mode=()=>FN.find(f=>held.has(f))||latch,pat=()=>S.pats[curPat];
@@ -850,9 +850,10 @@ const setBpm=v=>{S.bpm=v;if(dly)dly.delayTime.value=60/v*.75};
 
 /* hold a function button and press a pad, like the hardware. a tap latches it instead, for mice and single fingers */
 const arm=()=>{clearTimeout(latchT);if(latch)latchT=setTimeout(()=>{latch=null;chainOpen=false;render()},4000)};
-function fnDown(f){if(latch&&latch!==f)latch=null;held.add(f);used[f]=false;if(latch!==f)chainOpen=false;render()}
+function fnDown(f){if(latch&&latch!==f)latch=null;held.add(f);used[f]=false;downAt=performance.now();if(latch!==f)chainOpen=false;render()}
 function fnUp(f){if(!held.delete(f))return;
-  if(!used[f]){if(f==='bpm'){if(latch===f)setBpm(TEMPI[(TEMPI.indexOf(S.bpm)+1)%3]);latch=f}else latch=latch===f?null:f}
+  if(!used[f]&&performance.now()-downAt>400){if(latch===f)latch=null}
+  else if(!used[f]){if(f==='bpm'){if(latch===f)setBpm(TEMPI[(TEMPI.indexOf(S.bpm)+1)%3]);latch=f}else latch=latch===f?null:f}
   if(mode()!=='pattern')chainOpen=false;arm();render()}
 function padDown(i){const m=mode(),P=pat();if(m)used[m]=true;
   if(m==='sound'){S.snd=i;if(latch===m)latch=null;live(i)}
