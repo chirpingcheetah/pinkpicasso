@@ -860,7 +860,7 @@ function padDown(i){const m=mode(),P=pat();if(m)used[m]=true;
   else if(m==='pattern'){if(chainOpen)S.chain.push(i);else{S.chain=[i];chainOpen=true;if(S.on)fresh=true;else{ci=0;curPat=i}}}
   else if(m==='bpm'){S.vol=i+1;if(master)master.gain.value=S.vol/16}
   else if(m==='fx')fxPad=i;
-  else if(held.has('write')&&S.on){used.write=true;S.snd=i;live(i);P.s[i][shown<0?0:ac.currentTime-shownT>30/S.bpm/4?(shown+1)&15:shown]={}}
+  else if(held.has('write')&&S.on){used.write=true;S.snd=i;live(i);const fwd=shown>=0&&ac.currentTime-shownT>30/S.bpm/4,st=shown<0?0:fwd?(shown+1)&15:shown;(fwd&&!st?S.pats[seqPat]:P).s[i][st]={}}
   else if(S.write){const row=P.s[S.snd];row[i]=row[i]?0:S.snd===BELL&&P.notes?{a:P.notes[i]}:{};downSteps.add(i);if(row[i]&&!S.on)live(S.snd,row[i])}
   else{S.snd=i;live(i);hit(padEls[i])}
   arm();render()}
