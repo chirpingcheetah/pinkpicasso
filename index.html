@@ -843,7 +843,7 @@ function tick(){
 function follow(){if(!S.on)return;const now=ac.currentTime;
   while(q.length&&q[0][0]<=now){const[t,st,hits]=q.shift();shown=st;shownT=t;setStep(st);if(!S.write&&!mode())padEls.forEach((p,i)=>{if(hits>>i&1)hit(p)})}
   requestAnimationFrame(follow)}
-function start(){if(!audio()){flash('no audio here');return}ac.resume();S.on=true;pos=0;ci=0;fresh=false;curPat=S.chain[0];q.length=0;lastFx=0;next=ac.currentTime+.08;
+function start(){if(!audio()){flash('no audio here');return}ac.resume();S.on=true;pos=0;ci=Math.max(0,S.chain.indexOf(curPat));fresh=false;curPat=S.chain[ci];q.length=0;lastFx=0;next=ac.currentTime+.08;
   clearInterval(timer);timer=setInterval(tick,25);requestAnimationFrame(follow);render()}
 function stop(){S.on=false;clearInterval(timer);q.length=0;shown=-1;setStep(-1);applyFx(0,ac.currentTime,0);render()}
 const setBpm=v=>{S.bpm=v;if(dly)dly.delayTime.value=60/v*.75};
