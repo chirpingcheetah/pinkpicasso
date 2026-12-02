@@ -813,32 +813,32 @@ const tone=(t,type,f0,f1,glide,dur,peak,out=bus)=>{const o=ac.createOscillator()
   env(g,t,.002,dur,peak);o.connect(g);g.connect(out);o.start(t);o.stop(t+dur+.06)};
 /* every voice takes (time, pitch ratio from knob a, length ratio from knob b) */
 const V=[
-  (t,p,d)=>tone(t,'sine',165*p,41*p,.15,.46*d,1),
+  (t,p,d)=>tone(t,'sine',165*p,41*p,.15,.46*d,.8),
   (t,p,d)=>{hiss(t,'bandpass',2100*p,.2*d,.7);tone(t,'triangle',240*p,150*p,.08,.1*d,.45)},
-  (t,p,d)=>hiss(t,'highpass',8200*p,.05*d,.32),
+  (t,p,d)=>hiss(t,'highpass',7000*p,.05*d,.5),
   (t,p,d)=>hiss(t,'highpass',7000*p,.32*d,.26),
   (t,p,d)=>{for(const o of[0,.011,.023])hiss(t+o,'bandpass',1500*p,.014,.5);hiss(t+.034,'bandpass',1500*p,.16*d,.55)},
-  (t,p,d)=>{tone(t,'square',820*p,0,0,.03*d,.28);hiss(t,'highpass',3000*p,.012,.3)},
-  (t,p,d)=>tone(t,'sine',150*p,85*p,.2,.4*d,.8),
-  (t,p,d)=>tone(t,'sine',260*p,160*p,.16,.3*d,.7),
+  (t,p,d)=>{tone(t,'square',820*p,0,0,.03*d,.36);hiss(t,'highpass',3000*p,.012,.38)},
+  (t,p,d)=>tone(t,'sine',150*p,85*p,.2,.4*d,.62),
+  (t,p,d)=>tone(t,'sine',260*p,160*p,.16,.3*d,.55),
   (t,p,d)=>{tone(t,'square',587*p,0,0,.22*d,.14);tone(t,'square',845*p,0,0,.22*d,.14)},
   (t,p,d)=>tone(t,'sine',2500*p,0,0,.04*d,.5),
-  (t,p,d)=>hiss(t,'bandpass',6000*p,.08*d,.3,.02),
+  (t,p,d)=>hiss(t,'bandpass',6000*p,.08*d,.5,.02),
   (t,p,d)=>tone(t,'sawtooth',2400*p,90*p,.12,.16*d,.25),
-  (t,p,d)=>{const f=523.25*p,g=ac.createGain();env(g,t,.004,1.1*d,.3);
+  (t,p,d)=>{const f=523.25*p,g=ac.createGain();env(g,t,.004,1.1*d,.21);
     [[1,1],[2.01,.35],[3.98,.12]].forEach(([m,a])=>{const o=ac.createOscillator(),og=ac.createGain();o.frequency.value=f*m;og.gain.value=a;o.connect(og);og.connect(g);o.start(t);o.stop(t+1.1*d+.2)});
     g.connect(bus);g.connect(dly)},
   (t,p,d)=>{const f=ac.createBiquadFilter();f.type='lowpass';f.Q.value=4;f.frequency.setValueAtTime(Math.min(16000,3200*p),t);f.frequency.exponentialRampToValueAtTime(Math.min(16000,260*p),t+.18*d);
     f.connect(bus);tone(t,'sawtooth',261.63*p,0,0,.32*d,.3,f)},
-  (t,p,d)=>{tone(t,'sine',65.41*p,0,0,.3*d,.7);tone(t,'square',65.41*p,0,0,.22*d,.1)},
-  (t,p,d)=>tone(t,'square',880*p,0,0,.07*d,.18)
+  (t,p,d)=>{tone(t,'sine',65.41*p,0,0,.3*d,.55);tone(t,'square',65.41*p,0,0,.3*d,.4)},
+  (t,p,d)=>tone(t,'square',880*p,0,0,.07*d,.23)
 ];
 /* a step is 0, or an object whose a/b are that step's parameter locks */
 const fire=(k,t,e,tune=1)=>{const pr=S.par[k];V[k](t,2**(((e.a??pr.a)-.5)*4)*tune,2**(((e.b??pr.b)-.5)*3))};
 const live=(k,e={})=>{if(audio()){ac.resume();fire(k,ac.currentTime+.01,e)}};
 function applyFx(fx,t,age){const tg=(p,v)=>p.setTargetAtTime(v,t,.008),sh=fx===1||fx===2;
-  tg(dryG.gain,sh?0:1);tg(crG.gain,fx===1?1:0);tg(dsG.gain,fx===2?.8:0);
-  tg(lpF.frequency,fx===9?700:fx===10?Math.max(260,9000*.72**age):18000);
+  tg(dryG.gain,sh?0:1);tg(crG.gain,fx===1?1:0);tg(dsG.gain,fx===2?.45:0);
+  tg(lpF.frequency,fx===9?450:fx===10?Math.max(260,9000*.72**age):18000);
   tg(hpF.frequency,fx===11?1600:fx===12?Math.min(6000,160*1.5**age):10);
   tg(echo.gain,fx===13?.7:0)}
 /* fx: 1 crush 2 drive 3-6 loop 4/3/2/1 steps 7 octave up 8 octave down 9 lowpass 10 lowpass sweep 11 highpass 12 highpass sweep 13 echo 14 roll 15 jumble 16 none */
