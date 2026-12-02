@@ -918,6 +918,8 @@ fnEls.forEach(b=>{const f=b.dataset.fn;bind(b,{sound:'KeyJ',pattern:'KeyK',bpm:'
 bind(go,'KeyG',()=>S.on?stop():start());
 bind(wr,'KeyB',()=>{held.add('write');used.write=false},wrUp);
 bind($('#paintKey'),'Digit5',()=>paint($('#feeling').value));
+$('#promptForm').addEventListener('submit',e=>{e.preventDefault();paint($('#feeling').value)});
+$$('.chip').forEach(ch=>ch.addEventListener('click',()=>{$('#feeling').value=ch.textContent;paint(ch.textContent)}));
 po.addEventListener('keydown',e=>{const k=KEY[e.code];if(!k||e.ctrlKey||e.metaKey||e.altKey)return;e.preventDefault();if(e.repeat)return;k[2].classList.add('down');k[0]()});
 po.addEventListener('keyup',e=>{const k=KEY[e.code];if(!k)return;k[2].classList.remove('down');if(k[1])k[1]()});
 po.addEventListener('pointerdown',()=>{if(!po.contains(document.activeElement))po.focus({preventScroll:true})});
