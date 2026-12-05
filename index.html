@@ -11,7 +11,7 @@
 <meta name="description" content="pinkpicasso: AI that paints beats into your pocket operator and other small samplers.">
 <link rel="preload" href="pp-blackletter.woff" as="font" type="font/woff" crossorigin>
 <style>
-/* layout: a quiet gallery lit pink. the chrome blackletter wordmark over pink marble, serif headings over a plain sans, hairline rules,
+/* layout: a quiet gallery lit pink. the chrome blackletter wordmark over pink marble, light lowercase headings like a hardware manual, hairline rules,
    monospaced technical labels, generated portraits hung straight, and one black machine on the table. */
 :root{
   --snow:#fbf6f7; --field:#f9dfe8; --blush:#f6d0de; --ash:#ebe3e6; --hot:#ff479f; --rose:#c4125f; --rose-ink:#511032; --ink:#1f0914;
@@ -24,7 +24,7 @@
   --f-body:"Instrument Sans","Helvetica Neue",Arial,sans-serif;
   --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
   --t-xs:.75rem; --t-sm:.8125rem; --t-note:.9375rem; --t-lg:clamp(1.15rem,2vw,1.5rem);
-  --label:500 var(--t-xs)/1.4 var(--f-mono); --tracking:.12em;
+  --label:500 var(--t-xs)/1.4 var(--f-mono); --tracking:.03em;
   --control:500 var(--t-sm)/1.2 var(--f-mono); --hardware:500 .6875rem/1.2 var(--f-mono);
   --ease:cubic-bezier(.2,.7,.2,1);
   color-scheme:light;
@@ -50,12 +50,12 @@ a{color:inherit}
 :focus-visible{outline:2px solid var(--rose);outline-offset:3px}
 .night :focus-visible,.po :focus-visible{outline-color:var(--hot)}
 .wrap{max-width:78rem;margin-inline:auto;padding-left:max(16px,4vw,env(safe-area-inset-left,0px));padding-right:max(16px,4vw,env(safe-area-inset-right,0px))}
-.kicker{font:var(--label);text-transform:uppercase;letter-spacing:var(--tracking);margin:0}
+.kicker{font:var(--label);text-transform:lowercase;letter-spacing:var(--tracking);margin:0}
 .kicker::before{content:"";display:inline-block;width:2.2em;height:1px;background:currentColor;vertical-align:.3em;margin-right:.9em}
-h2{font:400 clamp(2.5rem,6vw,5rem)/1 var(--f-display);margin:0;text-wrap:balance;letter-spacing:-.02em}
-em{font-style:italic;font-weight:inherit;color:var(--rose)}
+h2{font:400 clamp(2.2rem,5.4vw,4.4rem)/1 var(--f-body);margin:0;text-wrap:balance;letter-spacing:-.05em;text-transform:lowercase}
+em{font-style:normal;font-weight:inherit;color:var(--rose)}
 .night em{color:var(--hot)}
-.btn{display:inline-flex;align-items:center;gap:.8em;font:var(--control);text-transform:uppercase;letter-spacing:var(--tracking);text-decoration:none;color:var(--ink);background:var(--glass);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid var(--ink);border-radius:2px;padding:1.1em 1.5em;cursor:pointer;transition:background .2s,color .2s}
+.btn{display:inline-flex;align-items:center;gap:.8em;font:var(--control);text-transform:lowercase;letter-spacing:var(--tracking);text-decoration:none;color:var(--ink);background:var(--glass);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid var(--ink);border-radius:2px;padding:1.1em 1.5em;cursor:pointer;transition:background .2s,color .2s}
 .btn:hover{background:var(--ink);color:var(--snow)}
 .btn:active{translate:0 1px}
 .btn.hot{background:var(--hot)}
@@ -69,7 +69,7 @@ canvas.sigil{display:block;width:100%;aspect-ratio:1;cursor:pointer}
 .logo{font:400 1.9rem/1 var(--f-brand);text-decoration:none;transition:color .2s}
 .logo:hover{color:var(--rose)}
 .bar nav{display:flex;gap:.2rem 1.6rem;flex-wrap:wrap}
-.bar nav a{font:var(--control);text-transform:uppercase;letter-spacing:var(--tracking);text-decoration:none;padding:.6rem 0;position:relative;transition:color .2s}
+.bar nav a{font:var(--control);text-transform:lowercase;letter-spacing:var(--tracking);text-decoration:none;padding:.6rem 0;position:relative;transition:color .2s}
 .bar nav a::after{content:"";position:absolute;left:0;right:100%;bottom:.25rem;height:1px;background:var(--rose);transition:right .25s}
 .bar nav a:hover{color:var(--rose)} .bar nav a:hover::after{right:0}
 .stage{position:relative;container-type:inline-size;margin-top:clamp(1.4rem,3vw,2.6rem)}
@@ -83,15 +83,15 @@ canvas.sigil{display:block;width:100%;aspect-ratio:1;cursor:pointer}
 .canvasbtn:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
 canvas.face{display:block;width:100%;aspect-ratio:4/5;background:var(--white)}
 .hero-foot{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2.5rem;align-items:end;margin-top:clamp(1.6rem,4vw,3.2rem)}
-.lede{font:400 clamp(1.55rem,3vw,2.4rem)/1.14 var(--f-display);letter-spacing:-.004em;margin:0 0 1.6rem;max-width:22em;text-wrap:balance}
+.lede{font:400 clamp(1.3rem,2.5vw,2rem)/1.2 var(--f-body);letter-spacing:-.035em;margin:0 0 1.6rem;max-width:22em;text-wrap:balance}
 .lede em{color:var(--rose-ink)}
 .cta-row{display:flex;gap:.7rem;flex-wrap:wrap}
 .hero-side{display:flex;align-items:flex-end;gap:1.25rem}
 .hero-face{width:clamp(9.5rem,16vw,13.5rem);flex:none}
-.hero-face figcaption{font:var(--hardware);text-transform:uppercase;letter-spacing:var(--tracking);padding-top:.55rem;color:var(--rose-ink)}
+.hero-face figcaption{font:var(--hardware);text-transform:lowercase;letter-spacing:var(--tracking);padding-top:.55rem;color:var(--rose-ink)}
 .plac{display:grid;gap:.35rem;font-size:1rem;line-height:1.45}
-.plac b,.kit b{font:600 1.125rem/1.2 var(--f-body);letter-spacing:-.01em}
-.plac small{font:var(--label);letter-spacing:var(--tracking);text-transform:uppercase;color:var(--rose)}
+.plac b,.kit b{font:600 1.125rem/1.2 var(--f-body);letter-spacing:-.02em;text-transform:lowercase}
+.plac small{font:var(--label);letter-spacing:var(--tracking);text-transform:lowercase;color:var(--rose)}
 .plac p{margin:0}
 .hero-side .plac{background:var(--white);border:1px solid var(--ink);padding:.8rem .95rem;max-width:15rem}
 @media(max-width:860px){.hero-foot{grid-template-columns:minmax(0,1fr);align-items:start}.hero-side{align-items:flex-start}}
@@ -100,7 +100,7 @@ canvas.face{display:block;width:100%;aspect-ratio:4/5;background:var(--white)}
 /* ---------- ticker ---------- */
 .marq{overflow:clip;background:var(--ink);color:var(--snow)}
 .marq .track{display:flex;align-items:center;width:max-content;animation:slide 70s linear infinite}
-.marq .track>span{font:var(--label);text-transform:uppercase;letter-spacing:var(--tracking);padding:.95em 0;white-space:nowrap;display:inline-flex;align-items:center}
+.marq .track>span{font:var(--label);text-transform:lowercase;letter-spacing:var(--tracking);padding:.95em 0;white-space:nowrap;display:inline-flex;align-items:center}
 .marq .track>span::after{content:"";width:.45em;height:.45em;background:var(--hot);margin-inline:2.4em}
 @keyframes slide{to{transform:translateX(-50%)}}
 
@@ -108,10 +108,10 @@ canvas.face{display:block;width:100%;aspect-ratio:4/5;background:var(--white)}
 .sec{padding-block:clamp(4.5rem,9vw,8rem);position:relative}
 .sec-head{display:grid;gap:1.1rem;margin-bottom:clamp(2rem,5vw,3.6rem);max-width:46rem}
 .sec-head>p:not([class]){margin:0;font-size:var(--t-lg);line-height:1.35;max-width:30em;letter-spacing:-.015em}
-.say{font:400 clamp(1.85rem,4.1vw,3.4rem)/1.1 var(--f-display);letter-spacing:-.008em;max-width:21em;margin:1.4rem 0 0;text-wrap:pretty}
+.say{font:400 clamp(1.6rem,3.5vw,2.9rem)/1.14 var(--f-body);letter-spacing:-.04em;max-width:21em;margin:1.4rem 0 0;text-wrap:pretty}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(15.5rem,1fr));counter-reset:s;margin:clamp(2.6rem,6vw,4.5rem) 0 0;padding:0;list-style:none;border-top:1px solid var(--ink);border-left:1px solid var(--ink)}
 .step{counter-increment:s;background:var(--white);border-right:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:1.2rem 1.2rem 1.7rem;display:grid;gap:.9rem;align-content:start}
-.step h3{font:400 1.9rem/1.05 var(--f-display);letter-spacing:-.012em;margin:.3rem 0 0;display:flex;align-items:baseline;gap:.7rem}
+.step h3{font:500 1.4rem/1.1 var(--f-body);letter-spacing:-.03em;text-transform:lowercase;margin:.3rem 0 0;display:flex;align-items:baseline;gap:.7rem}
 .step h3::before{content:"0" counter(s);font:var(--label);letter-spacing:var(--tracking);color:var(--rose)}
 .step p{margin:0;font-size:1rem;line-height:1.45}
 .viz{height:7rem;border:1px solid var(--line);border-radius:2px;background-color:var(--snow);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:14px 14px;overflow:hidden;display:grid;place-items:center;padding:.6rem}
@@ -136,7 +136,7 @@ canvas.face{display:block;width:100%;aspect-ratio:4/5;background:var(--white)}
 .prompt input:focus,.join input:focus{border-color:var(--rose);box-shadow:0 0 0 3px var(--bloom)}
 .prompt input::placeholder,.join input::placeholder{color:var(--ink);opacity:.62}
 .chips{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1.1rem}
-.chip{font:var(--control);letter-spacing:var(--tracking);text-transform:uppercase;padding:.65rem .85rem;border:1px solid var(--ink);border-radius:2px;background:var(--glass);color:var(--ink);cursor:pointer;transition:background .2s,color .2s}
+.chip{font:var(--control);letter-spacing:var(--tracking);text-transform:lowercase;padding:.65rem .85rem;border:1px solid var(--ink);border-radius:2px;background:var(--glass);color:var(--ink);cursor:pointer;transition:background .2s,color .2s}
 .chip:hover{background:var(--ink);color:var(--snow)}
 .fine{font:400 var(--t-note)/1.5 var(--f-body);margin:1.4rem 0 0;max-width:36em;opacity:.75}
 .po-stage{perspective:1000px;display:grid;place-items:center;padding-block:.5rem;position:relative}
@@ -179,6 +179,17 @@ canvas.face{display:block;width:100%;aspect-ratio:4/5;background:var(--white)}
 /* ---------- features ---------- */
 .wall{display:grid;grid-template-columns:repeat(auto-fit,minmax(14.5rem,1fr));gap:clamp(2rem,4vw,3rem) clamp(1.2rem,2.6vw,2.2rem);align-items:start}
 .work{display:grid;gap:1.1rem}
+.fig{margin:0;position:relative;border:1px solid var(--ink);background:var(--white) linear-gradient(var(--grid) 1px,transparent 1px) 0 0/100% 12.5%,var(--white);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:10% 12.5%;transition:box-shadow .4s}
+.fig svg{display:block;width:100%;height:auto;fill:none;stroke:var(--ink);stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+.fig text{font:500 6.5px var(--f-mono);fill:var(--ink);stroke:none}
+.fig .on{fill:var(--hot)}.fig .ink{fill:var(--ink)}.fig .dim{stroke:var(--steel)}.fig .hotline{stroke:var(--hot)}.fig .note{fill:var(--rose)}
+.work:hover .fig{box-shadow:0 34px 56px -32px var(--bloom)}
+.rig{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(1rem,3vw,2.4rem);align-items:end;margin:0 0 clamp(2.4rem,5vw,3.6rem);padding:0 0 1.6rem;border-bottom:1px solid var(--steel)}
+.rig figure{margin:0;display:grid;gap:.9rem;justify-items:start}
+.rig svg{display:block;height:clamp(4.5rem,11vw,8.5rem);width:auto;max-width:100%;fill:none;stroke:var(--snow);stroke-width:1.2;stroke-linejoin:round;stroke-linecap:round}
+.rig .on{fill:var(--hot);stroke:none}.rig .lcdfill{fill:var(--lcd);stroke:none}
+.rig figcaption{font:var(--label);letter-spacing:var(--tracking);text-transform:lowercase;color:var(--steel)}
+@media(max-width:560px){.rig{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .work .frame{transition:box-shadow .4s}
 .work:hover .frame{box-shadow:0 34px 56px -32px var(--bloom)}
 .work .plac{border-top:1px solid var(--ink);padding:.8rem 0 0}
@@ -190,14 +201,14 @@ canvas.face{display:block;width:100%;aspect-ratio:4/5;background:var(--white)}
 .sig.big{position:absolute;right:max(16px,4vw);top:-3.5rem;width:min(18vw,12rem);margin:0}
 @media(max-width:900px){.sig.big{position:static;width:5rem;margin-bottom:.4rem}}
 .mach{display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:2.6rem;position:relative}
-.mach h3{font:var(--label);text-transform:uppercase;letter-spacing:var(--tracking);color:var(--hot);margin:0}
+.mach h3{font:var(--label);text-transform:lowercase;letter-spacing:var(--tracking);color:var(--hot);margin:0}
 .mach ul{list-style:none;padding:0;margin:1rem 0 0;display:flex;flex-wrap:wrap;gap:.45rem}
 .mach li{font:500 1rem/1 var(--f-body);border:1px solid var(--steel);border-radius:2px;padding:.6rem .85rem}
 .mach .home li{background:var(--snow);color:var(--ink);border-color:var(--snow)}
 .mach p{margin:1rem 0 0;color:var(--steel);max-width:30em}
 .ghost{margin-top:clamp(3rem,7vw,5.5rem);overflow:clip}
 .ghost .track{display:flex;width:max-content;animation:slide 60s linear infinite}
-.ghost span{font:400 clamp(3.2rem,10vw,8rem)/1.1 var(--f-display);letter-spacing:-.02em;color:transparent;-webkit-text-stroke:1px var(--steel);white-space:nowrap;padding-right:.45em}
+.ghost span{font:500 clamp(3rem,9.5vw,7.5rem)/1.1 var(--f-body);letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1px var(--steel);white-space:nowrap;padding-right:.45em}
 .ghost span:nth-child(even){-webkit-text-stroke:0;background:var(--chrome);-webkit-background-clip:text;background-clip:text}
 
 /* ---------- waitlist + footer ---------- */
@@ -208,10 +219,10 @@ canvas.face{display:block;width:100%;aspect-ratio:4/5;background:var(--white)}
 .foot{padding-block:2.5rem 3rem;display:grid;gap:1.2rem;container-type:inline-size}
 .foot .big{font:400 18vw/.8 var(--f-brand);font-size:23.6cqw;margin:0 0 .06em;color:var(--rose)}
 .foot p:not(.big){font:400 var(--t-note)/1.5 var(--f-body);margin:0;max-width:56em}
-.foot p.fineprint{font:var(--label);text-transform:uppercase;letter-spacing:var(--tracking)}
+.foot p.fineprint{font:var(--label);text-transform:lowercase;letter-spacing:var(--tracking)}
 
 /* ---------- hardware bits ---------- */
-.specs{flex:1 1 100%;list-style:none;margin:1rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.45rem 1.2rem;font:var(--label);text-transform:uppercase;letter-spacing:var(--tracking)}
+.specs{flex:1 1 100%;list-style:none;margin:1rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.45rem 1.2rem;font:var(--label);text-transform:lowercase;letter-spacing:var(--tracking)}
 .specs li{display:flex;align-items:center;gap:.55em}
 .specs li::before{content:"";width:.6em;height:.6em;border-radius:50%;background:var(--hot);border:1px solid var(--ink);animation:led 1.8s steps(1) infinite;animation-delay:calc(var(--n,0)*.45s)}
 .specs li:nth-child(2){--n:1}.specs li:nth-child(3){--n:2}.specs li:nth-child(4){--n:3}
@@ -253,7 +264,7 @@ canvas.face{display:block;width:100%;aspect-ratio:4/5;background:var(--white)}
       </nav>
     </div>
     <div class="stage" id="top">
-      <p class="kicker">AI for pocket samplers · preview</p>
+      <p class="kicker">AI for teenage engineering pocket operators · preview</p>
       <h1 class="wordmark" aria-label="pinkpicasso">
         <span class="row" aria-hidden="true"><span class="ch">p</span><span class="ch">i</span><span class="ch">n</span><span class="ch">k</span>
         <span class="ch">p</span><span class="ch">i</span><span class="ch">c</span><span class="ch">a</span><span class="ch">s</span><span class="ch">s</span><span class="ch">o</span></span>
@@ -281,7 +292,7 @@ canvas.face{display:block;width:100%;aspect-ratio:4/5;background:var(--white)}
 </header>
 
 <div class="marq" aria-hidden="true"><div class="track">
-  <span>Text to kit</span><span>Text to pattern</span><span>Text to melody</span><span>Straight into the line-in</span><span>16 steps</span><span>40 seconds of memory</span>
+  <span>Text to kit</span><span>Text to pattern</span><span>Text to melody</span><span>Straight into the line-in</span><span>16 steps</span><span>40 seconds of memory</span><span>PO-33 K.O!</span><span>EP-133 K.O. II</span><span>OP-1 field</span>
 </div></div>
 
 <main>
@@ -383,19 +394,19 @@ canvas.face{display:block;width:100%;aspect-ratio:4/5;background:var(--white)}
     </div>
     <div class="wall">
       <article class="work rv">
-        <figure class="frame"><button class="canvasbtn" type="button" aria-label="Redraw this portrait"><canvas class="face" data-seed="3"></canvas></button></figure>
+        <figure class="fig"><svg viewBox="0 0 160 120" role="img" aria-label="Kit from a sentence diagram"><rect x="14" y="12" width="132" height="14" rx="1"/><text x="19" y="21.5">&gt; rain on a tin roof</text><path d="M32 26v58h14M42 80l4 4-4 4"/><circle cx="62" cy="44" r="6.5" class="on"/><circle cx="81" cy="44" r="6.5"/><circle cx="100" cy="44" r="6.5"/><circle cx="119" cy="44" r="6.5"/><circle cx="62" cy="63" r="6.5"/><circle cx="81" cy="63" r="6.5"/><circle cx="100" cy="63" r="6.5" class="on"/><circle cx="119" cy="63" r="6.5"/><circle cx="62" cy="82" r="6.5"/><circle cx="81" cy="82" r="6.5" class="on"/><circle cx="100" cy="82" r="6.5"/><circle cx="119" cy="82" r="6.5"/><circle cx="62" cy="101" r="6.5"/><circle cx="81" cy="101" r="6.5"/><circle cx="100" cy="101" r="6.5"/><circle cx="119" cy="101" r="6.5" class="on"/><text x="127" y="115">fig. 1</text></svg></figure>
         <div class="plac"><b>Kit from a sentence</b><p>One line of text in, a full kit out: kick, snare, hats and a tuned bell.</p><small>Text to 16 sound slots</small></div>
       </article>
       <article class="work rv">
-        <figure class="frame"><button class="canvasbtn" type="button" aria-label="Redraw this portrait"><canvas class="face" data-seed="28"></canvas></button></figure>
+        <figure class="fig"><svg viewBox="0 0 160 120" role="img" aria-label="Pattern painting diagram"><rect x="12" y="42" width="15" height="15" class="on"/><rect x="29" y="42" width="15" height="15"/><rect x="46" y="42" width="15" height="15"/><rect x="63" y="42" width="15" height="15" class="on"/><rect x="80" y="42" width="15" height="15" class="on"/><rect x="98" y="42" width="15" height="15"/><rect x="115" y="42" width="15" height="15" class="on"/><rect x="132" y="42" width="15" height="15"/><rect x="12" y="66" width="15" height="15" class="on"/><rect x="29" y="66" width="15" height="15"/><rect x="46" y="66" width="15" height="15" class="on"/><rect x="63" y="66" width="15" height="15"/><rect x="80" y="66" width="15" height="15" class="on"/><rect x="98" y="66" width="15" height="15"/><rect x="115" y="66" width="15" height="15"/><rect x="132" y="66" width="15" height="15" class="on"/><path class="hotline" d="M80.5 34v60"/><text x="12" y="34">01</text><text x="139" y="34">08</text><text x="12" y="92">09</text><text x="139" y="92">16</text><text x="12" y="20">120 bpm</text><text x="127" y="115">fig. 2</text></svg></figure>
         <div class="plac"><b>Pattern painting</b><p>It fills the 16 steps for you. Move a hit, mute a hat. You keep the final say.</p><small>16 steps, fully editable</small></div>
       </article>
       <article class="work rv">
-        <figure class="frame"><button class="canvasbtn" type="button" aria-label="Redraw this portrait"><canvas class="face" data-seed="52"></canvas></button></figure>
+        <figure class="fig"><svg viewBox="0 0 160 120" role="img" aria-label="Your own sounds diagram"><path class="dim" d="M14 62h132"/><polyline points="14.0,62.0 16.2,76.9 18.4,45.9 20.6,68.1 22.8,67.5 25.0,51.5 27.2,69.2 29.4,62.1 31.6,56.4 33.8,67.9 36.0,59.8 38.2,59.9 40.4,65.9 42.6,59.4 44.8,61.9 47.0,64.1 49.2,59.8 51.4,62.8 53.6,62.8 55.8,60.6 58.0,78.5 60.2,63.0 62.4,48.5 64.6,75.8 66.8,57.3 69.0,56.8 71.2,71.2 73.4,56.0 75.6,61.5 77.8,67.0 80.0,57.0 82.2,63.7 84.4,64.0 86.6,58.6 88.8,64.2 91.0,62.2 93.2,60.1 95.4,63.8 97.6,61.4 99.8,61.2 102.0,83.8 104.2,48.3 106.4,60.3 108.6,74.1 110.8,50.2 113.0,65.6 115.2,67.0 117.4,54.0 119.6,66.9 121.8,62.7 124.0,57.5 126.2,66.3 128.4,60.7 130.6,60.1 132.8,65.0 135.0,60.2 137.2,61.7 139.4,63.7 141.6,60.4 143.8,62.4 146.0,74.3"/><path class="hotline" d="M58 30v64M102 30v64"/><text x="14" y="24">line in</text><text x="60" y="38">a</text><text x="104" y="38">b</text><text x="127" y="115">fig. 3</text></svg></figure>
         <div class="plac"><b>Your own sounds</b><p>Sample the fridge, the bus, a friend laughing. It hands back variations you can play.</p><small>Found sound, reworked</small></div>
       </article>
       <article class="work rv">
-        <figure class="frame"><button class="canvasbtn" type="button" aria-label="Redraw this portrait"><canvas class="face" data-seed="77"></canvas></button></figure>
+        <figure class="fig"><svg viewBox="0 0 160 120" role="img" aria-label="Forty seconds diagram"><rect x="14.0" y="50" width="6.6" height="22" class="on"/><rect x="22.3" y="50" width="6.6" height="22" class="on"/><rect x="30.6" y="50" width="6.6" height="22" class="on"/><rect x="38.9" y="50" width="6.6" height="22" class="on"/><rect x="47.2" y="50" width="6.6" height="22" class="on"/><rect x="55.5" y="50" width="6.6" height="22" class="on"/><rect x="63.8" y="50" width="6.6" height="22" class="on"/><rect x="72.1" y="50" width="6.6" height="22" class="on"/><rect x="80.4" y="50" width="6.6" height="22" class="on"/><rect x="88.7" y="50" width="6.6" height="22" class="on"/><rect x="97.0" y="50" width="6.6" height="22" class="on"/><rect x="105.3" y="50" width="6.6" height="22" class="on"/><rect x="113.6" y="50" width="6.6" height="22" class="on"/><rect x="121.9" y="50" width="6.6" height="22" class="on"/><rect x="130.2" y="50" width="6.6" height="22"/><rect x="138.5" y="50" width="6.6" height="22"/><path d="M14 80h132M14 77v6M80 77v6M146 77v6"/><text x="12" y="92">0 s</text><text x="74" y="92">20</text><text x="132" y="92">40 s</text><text x="14" y="38">memory</text><text class="note" x="118" y="38">35 / 40</text><text x="127" y="115">fig. 4</text></svg></figure>
         <div class="plac"><b>Forty seconds</b><p>A PO-33 holds 40 seconds of sound. Everything stays short and tight so the whole kit fits.</p><small>40 s of memory, none wasted</small></div>
       </article>
     </div>
@@ -407,23 +418,24 @@ canvas.face{display:block;width:100%;aspect-ratio:4/5;background:var(--white)}
     <div class="sec-head">
       <div class="sig big"><canvas class="sigil" data-seed="21" aria-hidden="true"></canvas></div>
       <p class="kicker">Compatibility</p>
-      <h2>Built for pocket operators <em>first</em></h2>
+      <h2>Made for <em>teenage engineering</em> machines</h2>
     </div>
+    <div class="rig rv"><figure><svg viewBox="0 0 62 100"><rect x="6" y="4" width="50" height="92" rx="3"/><rect x="24" y="8" width="14" height="4" rx="2"/><rect class="lcdfill" x="12" y="17" width="38" height="22"/><circle cx="39" cy="48" r="4"/><circle cx="49" cy="48" r="4"/><circle cx="13" cy="48" r="3.2"/><circle cx="22" cy="48" r="3.2"/><circle cx="13" cy="58" r="3.2" class="on"/><circle cx="22" cy="58" r="3.2"/><circle cx="31" cy="58" r="3.2"/><circle cx="40" cy="58" r="3.2"/><circle cx="49" cy="58" r="3.2"/><circle cx="13" cy="69" r="3.2"/><circle cx="22" cy="69" r="3.2"/><circle cx="31" cy="69" r="3.2"/><circle cx="40" cy="69" r="3.2"/><circle cx="49" cy="69" r="3.2"/><circle cx="13" cy="79" r="3.2"/><circle cx="22" cy="79" r="3.2"/><circle cx="31" cy="79" r="3.2"/><circle cx="40" cy="79" r="3.2"/><circle cx="49" cy="79" r="3.2"/><circle cx="13" cy="90" r="3.2"/><circle cx="22" cy="90" r="3.2"/><circle cx="31" cy="90" r="3.2"/><circle cx="40" cy="90" r="3.2"/><circle cx="49" cy="90" r="3.2"/></svg><figcaption>PO-33 K.O!</figcaption></figure><figure><svg viewBox="0 0 82 100"><rect x="4" y="4" width="74" height="92" rx="2"/><rect class="lcdfill" x="10" y="10" width="34" height="16"/><circle cx="62" cy="18" r="7"/><path d="M62 11v5"/><rect x="10" y="33" width="11" height="11"/><rect x="23" y="33" width="11" height="11"/><rect x="37" y="33" width="11" height="11"/><rect x="50" y="33" width="11" height="11"/><rect x="64" y="33" width="11" height="11"/><rect x="10" y="47" width="11" height="11"/><rect x="23" y="47" width="11" height="11"/><rect x="37" y="47" width="11" height="11"/><rect x="50" y="47" width="11" height="11"/><rect x="64" y="47" width="11" height="11"/><rect x="10" y="62" width="11" height="11"/><rect x="23" y="62" width="11" height="11"/><rect x="37" y="62" width="11" height="11"/><rect x="50" y="62" width="11" height="11"/><rect x="64" y="62" width="11" height="11"/><rect x="10" y="76" width="11" height="11" class="on"/><rect x="23" y="76" width="11" height="11"/><rect x="37" y="76" width="11" height="11"/><rect x="50" y="76" width="11" height="11"/><rect x="64" y="76" width="11" height="11"/></svg><figcaption>EP-133 K.O. II</figcaption></figure><figure><svg viewBox="0 0 200 76"><rect x="4" y="4" width="192" height="68" rx="3"/><circle cx="20" cy="20" r="9"/><rect class="lcdfill" x="60" y="10" width="42" height="20"/><circle cx="118" cy="20" r="6"/><circle cx="135" cy="20" r="6"/><circle cx="152" cy="20" r="6"/><circle cx="169" cy="20" r="6"/><rect x="10.0" y="52" width="10" height="14"/><rect x="22.9" y="52" width="10" height="14"/><rect x="35.8" y="52" width="10" height="14"/><rect x="48.7" y="52" width="10" height="14"/><rect x="61.6" y="52" width="10" height="14"/><rect x="74.5" y="52" width="10" height="14"/><rect x="87.4" y="52" width="10" height="14"/><rect x="100.3" y="52" width="10" height="14"/><rect x="113.2" y="52" width="10" height="14"/><rect x="126.1" y="52" width="10" height="14"/><rect x="139.0" y="52" width="10" height="14"/><rect x="151.9" y="52" width="10" height="14"/><rect x="164.8" y="52" width="10" height="14"/><rect x="177.7" y="52" width="10" height="14"/><circle cx="15.0" cy="42" r="3.6"/><circle cx="27.9" cy="42" r="3.6"/><circle cx="40.8" cy="42" r="3.6"/><circle cx="53.7" cy="42" r="3.6"/><circle cx="66.6" cy="42" r="3.6"/><circle cx="79.5" cy="42" r="3.6"/><circle cx="92.4" cy="42" r="3.6"/><circle cx="105.3" cy="42" r="3.6"/><circle cx="118.2" cy="42" r="3.6"/><circle cx="131.1" cy="42" r="3.6"/><circle cx="144.0" cy="42" r="3.6"/><circle cx="156.9" cy="42" r="3.6"/><circle cx="169.8" cy="42" r="3.6"/><circle cx="182.7" cy="42" r="3.6"/><circle class="on" cx="160" cy="20" r="2"/></svg><figcaption>OP-1 field</figcaption></figure><figure><svg viewBox="0 0 200 76"><rect x="4" y="24" width="192" height="32" rx="2"/><circle cx="14.0" cy="46" r="3"/><circle cx="23.4" cy="46" r="3"/><circle cx="32.8" cy="46" r="3"/><circle cx="42.2" cy="46" r="3"/><circle cx="51.6" cy="46" r="3" class="on"/><circle cx="61.0" cy="46" r="3"/><circle cx="70.4" cy="46" r="3"/><circle cx="79.8" cy="46" r="3"/><circle cx="89.2" cy="46" r="3"/><circle cx="98.6" cy="46" r="3"/><circle cx="108.0" cy="46" r="3"/><circle cx="117.4" cy="46" r="3"/><circle cx="126.8" cy="46" r="3"/><circle cx="136.2" cy="46" r="3"/><circle cx="145.6" cy="46" r="3"/><circle cx="155.0" cy="46" r="3"/><circle cx="14.0" cy="34" r="2.4"/><circle cx="23.4" cy="34" r="2.4"/><circle cx="32.8" cy="34" r="2.4"/><circle cx="42.2" cy="34" r="2.4"/><circle cx="51.6" cy="34" r="2.4"/><circle cx="61.0" cy="34" r="2.4"/><circle cx="70.4" cy="34" r="2.4"/><circle cx="79.8" cy="34" r="2.4"/><circle cx="89.2" cy="34" r="2.4"/><circle cx="98.6" cy="34" r="2.4"/><circle cx="168" cy="40" r="4.6"/><circle cx="181" cy="40" r="4.6"/></svg><figcaption>OP-Z</figcaption></figure></div>
     <div class="mach">
       <div class="home">
-        <h3>Primary · teenage engineering pocket operators</h3>
+        <h3>Primary · pocket operators</h3>
         <ul><li>PO-33 K.O!</li><li>PO-35 speak</li><li>PO-133</li><li>PO-137</li></ul>
         <p>The models with a microphone and a line-in: small, loud and powered by two AAA batteries.</p>
       </div>
       <div>
-        <h3>Also works with</h3>
-        <ul><li>EP-133 K.O. II</li><li>EP-1320 medieval</li><li>OP-1 field</li><li>OP-Z</li><li>SP-404</li><li>MPC</li><li>Digitakt</li><li>volca sample</li></ul>
-        <p>If it has a line-in and a record button, pinkpicasso can play into it.</p>
+        <h3>Also from teenage engineering</h3>
+        <ul><li>EP-133 K.O. II</li><li>EP-1320 medieval</li><li>OP-1 field</li><li>OP-Z</li></ul>
+        <p>Other samplers with a line-in and a record button work too: SP-404, MPC, Digitakt, volca sample.</p>
       </div>
     </div>
   </div>
   <div class="ghost" aria-hidden="true"><div class="track">
-    <span>PO-33 K.O!</span><span>EP-133</span><span>SP-404</span><span>OP-1 field</span><span>Digitakt</span><span>MPC</span>
+    <span>PO-33 K.O!</span><span>EP-133 K.O. II</span><span>PO-35 speak</span><span>OP-1 field</span><span>EP-1320 medieval</span><span>OP-Z</span>
   </div></div>
 </section>
 
